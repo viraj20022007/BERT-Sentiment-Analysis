@@ -30,23 +30,20 @@ It processes text reviews, performs tokenization, fine-tunes BERT for binary cla
 
 ## 🧠 Model Architecture
 
-This project uses:
+This project uses the following model configuration:
 
-**Model:** `bert-base-uncased`
+| Parameter | Value |
+|---|---|
+| Pretrained Model | `bert-base-uncased` |
+| Classification Model | `BertForSequenceClassification` |
+| Number of Classes | 2 |
+| Optimizer | AdamW |
+| Learning Rate | 2e-5 |
+| Batch Size | 16 |
+| Training Epochs | 3 |
+| Maximum Token Length | 256 |
 
-**Classification Model:** `BertForSequenceClassification`
-
-**Number of Classes:** 2
-
-**Optimizer:** AdamW
-
-**Learning Rate:** 2e-5
-
-**Batch Size:** 16
-
-**Training Epochs:** 3
-
-**Maximum Token Length:** 256
+*Note: These configuration values should match the actual implementation in the source code.*
 
 ## 📂 Project Structure
 
@@ -69,18 +66,21 @@ BERT-Sentiment-Analysis/
 
 The project uses a CSV dataset named `Test.csv`.
 
-The dataset must contain these columns:
+The dataset must contain the following columns:
 
-- `text` – Text review.
-- `label` – Sentiment class label.
+| Column | Description |
+|---|---|
+| `text` | Text review |
+| `label` | Sentiment class label (0 or 1) |
 
-The dataset is not included in this repository.
+**Note:** The dataset is not included in this repository because of its file size.
 
 ### Dataset Setup
 
 1. Obtain the dataset from its original source.
-2. Place the CSV file in the root project directory.
-3. Rename it to `Test.csv`.
+2. Ensure that the CSV file contains the required `text` and `label` columns.
+3. Place the CSV file in the root project directory.
+4. Name the file `Test.csv`.
 
 Expected structure:
 
@@ -88,9 +88,14 @@ Expected structure:
 BERT-Sentiment-Analysis/
 │
 ├── Test.csv
+├── data_loader.py
+├── evaluate.py
+├── imdb_dataset.py
 ├── main.py
+├── model.py
 ├── train.py
-└── ...
+│
+└── requirements.txt
 ```
 
 ## ⚙️ Installation
@@ -119,7 +124,7 @@ Place `Test.csv` in the root project directory.
 
 ## ▶️ Running the Project
 
-Execute:
+Run the main application:
 
 ```bash
 python main.py
@@ -146,12 +151,14 @@ sentiment_model/
 
 The trained model weights are not included in this repository because of their large file size.
 
+The pretrained BERT model is obtained through Hugging Face Transformers when the project is executed.
+
 ## 🎯 Learning Outcomes
 
 Through this project, I gained practical experience in:
 
 - Understanding BERT architecture.
-- Natural Language Processing.
+- Natural Language Processing (NLP).
 - Transformer-based models.
 - Text tokenization.
 - PyTorch Dataset and DataLoader.
@@ -164,8 +171,8 @@ Through this project, I gained practical experience in:
 
 Computer Science Student | Aspiring AI/ML Developer
 
-GitHub: [@viraj20022007](https://github.com/viraj20022007)
+- GitHub: [@viraj20022007](https://github.com/viraj20022007)
 
 ---
 
-Developed as part of my Machine Learning Internship at GenZ Educate Wing.
+Developed as part of my Machine Learning Internship at **GenZ Educate Wing**.

@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# BERT Sentiment Analysis - Project Specific
+
+# Dataset
+Test.csv
+
+# Trained model
+sentiment_model/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Training outputs
+runs/
+logs/
